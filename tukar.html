@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>TukarSaldo-GreenFlow</title>
+    <link rel="icon" type="image/png" href="assets/Logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="nav-brand">
+            <div class="logo-navbar">
+                <header class="header">
+                    <img src="assets/Logo.png" alt="Logo Website" class="logo-navbar">
+                </header>
+            </div>
+            <span>GreenFlow</span>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <div class="nav-menu" id="navMenu">
+            <a href="index.html" class="nav-link">Dashboard</a>
+            <a href="transaksi.html" class="nav-link">Transaksi</a>
+            <a href="artikel.html" class="nav-link">Artikel</a>
+            <a href="galeri.html" class="nav-link">Galeri</a>
+
+            <!-- ✅ AKTIF DI HALAMAN INI -->
+            <a href="tukar.html" class="nav-link active">Tukar Saldo</a>
+
+            <a href="profil.html" class="nav-link">Profil</a>
+
+            <button id="darkModeToggle" class="icon-btn">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/>
+                    <path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                </svg>
+            </button>
+
+            <button id="logoutBtn" class="btn-logout">Keluar</button>
+        </div>
+    </div>
+</nav>
+
+
+
+<div class="container">
+
+  <section class="exchange-wrapper">
+    <div class="exchange-card">
+
+      <h2>Tukar Saldo</h2>
+      <p class="subtitle">Konversi saldo menjadi uang atau reward</p>
+
+      <div class="balance-box">
+        <span>Saldo Anda</span>
+        <!-- ID INI WAJIB SAMA DENGAN JS -->
+        <h3 id="saldoText">Rp 0</h3>
+      </div>
+
+      <form id="form-tukar">
+        <div class="input-group">
+          <label>Metode Penukaran</label>
+
+          <!-- DISAMAKAN DENGAN LOGIC RADIO LAMA -->
+          <select id="metode">
+            <option value="E-Wallet">E-Wallet</option>
+            <option value="Transfer Bank">Transfer Bank</option>    
+          </select>
+        </div>
+
+        <div class="input-group">
+          <label>Jumlah Saldo</label>
+
+          <!-- DULU id="nominal" -->
+          <input 
+            type="number" 
+            id="nominal" 
+            placeholder="Contoh: 50000"
+          >
+        </div>
+
+        <div class="result-box">
+          <span>Ringkasan</span>
+          <strong id="summaryNominal">Rp 0</strong>
+        </div>
+
+        <!-- TETAP PAKE FUNCTION LAMA -->
+        <button 
+          type="button" 
+          class="btn-exchange"
+          onclick="tukarSaldo()"
+        >
+          Tukar Saldo Sekarang
+        </button>
+
+      </form>
+
+    </div>
+  </section>
+
+<script src="script.js"></script>
+</body>
+</html>

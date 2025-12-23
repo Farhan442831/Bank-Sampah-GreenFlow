@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaksi-GreenFlow</title>
+    <link rel="icon" type="image/png" href="assets/Logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="logo-navbar">
+                    <header class="header">
+                        <img src="assets/Logo.png" alt="Logo Website" class="logo-navbar">
+                    </header>
+                </div>
+                <span>GreenFlow</span>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="transaksi.html" class="nav-link active">Transaksi</a>
+                <a href="artikel.html" class="nav-link">Artikel</a>
+                <a href="galeri.html" class="nav-link">Galeri</a>
+                <a href="tukar.html" class="nav-link">Tukar Saldo</a>
+                <a href="profil.html" class="nav-link">Profil</a>
+                
+                <button id="darkModeToggle" class="icon-btn">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                    </svg>
+                </button>
+
+                <button id="logoutBtn" class="btn-logout">Keluar</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Manajemen Transaksi</h1>
+                <p>Catat dan kelola transaksi sampah Anda</p>
+            </div>
+
+            <!-- Form Tambah Transaksi -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Tambah Transaksi Baru</h2>
+                </div>
+                <div class="card-body">
+                    <form id="transaksiForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="jenisSampah">Jenis Sampah</label>
+                                <select id="jenisSampah" required>
+                                    <option value="">Pilih Jenis</option>
+                                    <option value="Plastik">Plastik</option>
+                                    <option value="Kertas">Kertas</option>
+                                    <option value="Logam">Logam</option>
+                                    <option value="Kaca">Kaca</option>
+                                    <option value="Botol">Botol</option>
+                                    <option value="Kardus">Kardus</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="beratSampah">Berat (kg)</label>
+                                <input type="number" id="beratSampah" placeholder="0" min="0.1" step="0.1" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="hargaSampah">Harga per kg (Rp)</label>
+                                <input type="number" id="hargaSampah" placeholder="0" min="100" step="100" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="totalHarga">Total (Rp)</label>
+                                <input type="text" id="totalHarga" placeholder="0" readonly class="input-readonly">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-primary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 5v14m-7-7h14"/>
+                            </svg>
+                            Tambah Transaksi
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Tabel Riwayat -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Riwayat Transaksi</h2>
+                    <span class="badge" id="totalCount">0 transaksi</span>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>No</th>
+                                    <th>Tanggal</th>
+                                    <th>Jenis Sampah</th>
+                                    <th>Berat (kg)</th>
+                                    <th>Harga/kg</th>
+                                    <th>Total</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transaksiTableBody">
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted">Belum ada transaksi</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+        <!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+            <img src="assets/Logo.png" alt="GreenFlow Logo">
+            <h3>GreenFlow</h3>
+            <p>Platform Bank Sampah Digital untuk lingkungan yang lebih bersih dan berkelanjutan.</p>
+        </div>
+
+        <!-- Menu -->
+        <div class="footer-links">
+            <h4>Menu</h4>
+            <a href="index.html">Dashboard</a>
+            <a href="transaksi.html">Transaksi</a>
+            <a href="artikel.html">Artikel</a>
+            <a href="galeri.html">Galeri</a>
+            <a href="tukar.html">Tukar Saldo</a>
+            <a href="profil.html">Profil</a>
+        </div>
+
+        <!-- Kontak -->
+        <div class="footer-contact">
+            <h4>Kontak</h4>
+            <p>Email: support@greenflow.id</p>
+            <p>Telepon: +62 812 3456 7890</p>
+            <p>Alamat: Indonesia</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2025 GreenFlow. All rights reserved.</p>
+    </div>
+</footer>
+
+
+    <div id="toast" class="toast"></div>
+    <script src="script.js"></script>
+</body>
+</html>

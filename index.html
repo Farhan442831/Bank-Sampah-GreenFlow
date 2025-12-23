@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard-GreenFlow</title>
+    <link rel="icon" type="image/png" href="assets/Logo.png">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="logo-navbar">
+                    <header class="header">
+                        <img src="assets/Logo.png" alt="Logo Website" class="logo-navbar">
+                    </header>
+                </div>
+                <span>GreenFlow</span>
+            </div>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link active">Dashboard</a>
+                <a href="transaksi.html" class="nav-link">Transaksi</a>
+                <a href="artikel.html" class="nav-link">Artikel</a>
+                <a href="galeri.html" class="nav-link">Galeri</a>
+                <a href="tukar.html" class="nav-link">Tukar Saldo</a>
+                <a href="profil.html" class="nav-link">Profil</a>
+
+                <button id="darkModeToggle" class="icon-btn">
+                    <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                    </svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                    </svg>
+                </button>
+
+                <button id="logoutBtn" class="btn-logout">Keluar</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="page-header">
+                <h1>Dashboard</h1>
+                <p>Ringkasan aktivitas dan statistik Bank Sampah Anda</p>
+            </div>
+
+    <!-- Hero Carousel -->
+<div class="hero-carousel">
+    <div class="carousel-container" id="carouselContainer">
+
+        <!-- Slide 1 -->
+        <div class="carousel-slide active"
+            style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+            url('assets/carousel1.jpg');">
+
+            <div class="carousel-content">
+                <span class="badge-eco">Eco-Friendly</span>
+                <h1>Wujudkan Lingkungan Bersih</h1>
+                <p>Kelola sampah plastik dan kertasmu menjadi barang bernilai ekonomis.</p>
+                <a href="transaksi.html" class="btn btn-primary">Mulai Setor Sekarang</a>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-slide"
+            style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+            url('assets/carousel2.jpg');">
+
+            <div class="carousel-content">
+                <span class="badge-eco">Digital Wallet</span>
+                <h1>Ubah Sampah Jadi Saldo</h1>
+                <p>Pantau tabungan sampahmu secara real-time langsung dari dashboard digital.</p>
+                <a href="transaksi.html" class="btn btn-primary">Cek Saldo</a>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-slide"
+            style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+            url('assets/carousel3.jpg');">
+
+            <div class="carousel-content">  
+                <span class="badge-eco">Green Movement</span>
+                <h1>Demi Masa Depan Hijau</h1>
+                <p>Setiap kilogram sampah yang didaur ulang menyelamatkan ekosistem kita.</p>
+                <a href="artikel.html" class="btn btn-primary">Baca Dampak Lingkungan</a>
+            </div>
+        </div>
+
+    </div>
+
+    <button class="carousel-btn prev" onclick="moveSlide(-1)">&#10094;</button>
+    <button class="carousel-btn next" onclick="moveSlide(1)">&#10095;</button>
+</div>
+
+
+<!-- Quick Actions -->
+<div class="quick-actions">
+    <div class="quick-card">
+        <img src="assets/waste-bin.png" alt="Setor">
+        <h4>Setor Sampah</h4>
+        <p>Catat setoran sampahmu sekarang</p>
+        <a href="transaksi.html">Mulai</a>
+    </div>
+
+    <div class="quick-card">
+        <img src="assets/transaction-history.png" alt="Riwayat">
+        <h4>Riwayat</h4>
+        <p>Lihat transaksi sebelumnya</p>
+        <a href="transaksi.html">Lihat</a>
+    </div>
+
+    <div class="quick-card">
+        <img src="assets/artical.png" alt="Artikel">
+        <h4>Artikel</h4>
+        <p>Edukasi pengelolaan sampah</p>
+        <a href="artikel.html">Baca</a>
+    </div>
+
+    <div class="quick-card">
+        <img src="assets/exchange.png" alt="Tukar">
+        <h4>Tukar Saldo</h4>
+        <p>Gunakan saldo sampahmu</p>
+        <a href="tukar.html">Tukar</a>
+    </div>
+</div>
+
+
+
+<!-- Stats Cards -->
+<div class="stats-grid">
+
+    <!-- TOTAL SALDO -->
+    <div class="stat-card">
+        <div class="stat-icon bg-green">
+            <img src="assets/rupiah.png" alt="Total Saldo">
+        </div>
+        <div class="stat-info">
+            <p class="stat-label">Total Saldo</p>
+            <h3 class="stat-value" id="totalSaldo">Rp 0</h3>
+        </div>
+    </div>
+
+    <!-- TOTAL BERAT -->
+    <div class="stat-card">
+        <div class="stat-icon bg-green">
+            <img src="assets/balance.png" alt="Total Berat">
+        </div>
+        <div class="stat-info">
+            <p class="stat-label">Total Berat</p>
+            <h3 class="stat-value" id="totalBerat">0 kg</h3>
+        </div>
+    </div>
+
+    <!-- TOTAL TRANSAKSI -->
+    <div class="stat-card">
+        <div class="stat-icon bg-green">
+            <img src="assets/file.png" alt="Total Transaksi">
+        </div>
+        <div class="stat-info">
+            <p class="stat-label">Total Transaksi</p>
+            <h3 class="stat-value" id="totalTransaksi">0</h3>
+        </div>
+    </div>
+
+</div>
+
+            <!-- Chart -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Grafik Transaksi Sampah</h2>
+                    <span class="badge">Berdasarkan Jenis</span>
+                </div>
+                <div class="card-body">
+                    <canvas id="chartCanvas"></canvas>
+                </div>
+            </div>
+
+            <!-- Recent Transactions -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Transaksi Terbaru</h2>
+                    <a href="transaksi.html" class="btn-text">Lihat Semua</a>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Tanggal</th>
+                                    <th>Jenis Sampah</th>
+                                    <th>Berat</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentTransactions">
+                                <tr>
+                                    <td colspan="4" class="text-center text-muted">Belum ada transaksi</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+
+        <!-- Brand -->
+        <div class="footer-brand">
+            <img src="assets/Logo.png" alt="GreenFlow Logo">
+            <h3>GreenFlow</h3>
+            <p>Platform Bank Sampah Digital untuk lingkungan yang lebih bersih dan berkelanjutan.</p>
+        </div>
+
+        <!-- Menu -->
+        <div class="footer-links">
+            <h4>Menu</h4>
+            <a href="index.html">Dashboard</a>
+            <a href="transaksi.html">Transaksi</a>
+            <a href="artikel.html">Artikel</a>
+            <a href="galeri.html">Galeri</a>
+            <a href="tukar.html">Tukar Saldo</a>
+            <a href="profil.html">Profil</a>
+        </div>
+
+        <!-- Kontak -->
+        <div class="footer-contact">
+            <h4>Kontak</h4>
+            <p>Email: support@greenflow.id</p>
+            <p>Telepon: +62 812 3456 7890</p>
+            <p>Alamat: Indonesia</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2025 GreenFlow. All rights reserved.</p>
+    </div>
+</footer>
+
+
+    <div id="toast" class="toast"></div>
+    <script src="script.js"></script>
+</body>
+</html>
